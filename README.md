@@ -1,4 +1,4 @@
-# quantumYB — Hackberry FIDO
+# quantumYB — PQ-secure FIDO2 key on RP2040
 
 PQ-secure FIDO2 security key on RP2040: **ML-DSA-44 + Ed25519 hybrid**,
 ATECC608B seed custody, 32 MB QSPI flash, capacitive-touch button,

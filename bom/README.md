@@ -1,6 +1,6 @@
 # bom/
 
-Bill of materials for the Hackberry FIDO boards. `BOM.md` is the single
+Bill of materials for the quantumYB boards. `BOM.md` is the single
 working BOM (Rev B), transcribed from the history and partially verified
 against `hardware/datasheets/` on 2026-12-24.
 

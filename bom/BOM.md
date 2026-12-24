@@ -1,4 +1,4 @@
-# BOM — Hackberry FIDO Rev B (transcribed + partially verified 2026-12-24)
+# BOM — quantumYB Rev B (transcribed + partially verified 2026-12-24)
 
 Source: `history_design.txt.rtf` (canonical, master Hard Rule 1), Rev A BOM §2
 and Rev B deltas. Datasheet verification per Hard Rule 4: rows cite the local

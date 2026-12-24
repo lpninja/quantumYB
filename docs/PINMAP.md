@@ -1,4 +1,4 @@
-# docs/PINMAP.md — Hackberry FIDO Rev B pin map
+# docs/PINMAP.md — quantumYB Rev B pin map
 
 Transcribed 2026-12-24 from `history_design.txt.rtf` Rev A netlist (§2) +
 Rev B deltas + r4 art plus the 2026-12-24 decisions, then cross-checked

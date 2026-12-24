@@ -1,7 +1,7 @@
 # hardware/
 
 KiCad project, datasheet library, and (eventually) Gerbers for the
-Hackberry FIDO boards. Governed by master Hard Rules 1–4, 11 and
+quantumYB boards. Governed by master Hard Rules 1–4, 11 and
 `rules/fab-checklist.mdc` — read the checklist before any layout or BOM
 edit here.
 
