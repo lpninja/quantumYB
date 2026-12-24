@@ -65,3 +65,18 @@ findings win.
 Released under the [MIT License](LICENSE). The datasheet PDFs in
 `hardware/datasheets/` are not covered by it: they remain the property of
 their manufacturers and are included for reference only.
+
+## Citation
+
+If you use this project, please cite it as:
+
+```bibtex
+@misc{quantumyb,
+  author = {lpninja},
+  title = {quantumYB: A post-quantum FIDO2 security key on RP2040},
+  year = {2026},
+  publisher = {GitHub},
+  journal = {GitHub repository},
+  howpublished = {\url{https://github.com/lpninja/quantumYB}}
+}
+```
