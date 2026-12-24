@@ -61,7 +61,7 @@ try {
   result.checks.h1 = await evaluate("document.querySelector('h1').textContent.trim()");
   result.checks.tables = await evaluate("document.querySelectorAll('table').length");
   result.checks.openRows = await evaluate("document.querySelectorAll('td.open').length");
-  if (!/r5/.test(result.checks.title)) fail("identity", "title does not say r5");
+  if (!/art r\d+/.test(result.checks.title)) fail("identity", "title does not name a drawing iteration: " + result.checks.title);
 
   // ---- five layers toggle
   const layers = ["copper", "comps", "silk", "vias", "keep"];

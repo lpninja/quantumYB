@@ -68,12 +68,13 @@ headquarters (well-established public facts, not datasheet-sourced).
   "D+ p46"; datasheet pin table: p47 = USB_DP, p46 = USB_DM. Art is not
   the netlist — corrected in art r5; the datasheet pin numbers still have
   to be used at schematic entry.
-- **F7 — flash IO2/IO3 wiring conflicts with quad reads:** the r3 and r4
-  art tie /WP (IO2) and /HOLD (IO3) to 3V3 "to remove two routing
-  obligations". The firmware plan uses quad instructions, which Winbond's
-  datasheet says transfer data on IO0–IO3 (Quad Page Program, Quad Read).
-  Open decision: wire IO2/IO3 to QSPI_SD2/SD3 as `docs/PINMAP.md` and
-  art r5 now show, or drop quad mode and keep the 3V3 ties.
+- **F7 — flash IO2/IO3 are data lines (closed 2026-12-24):** the r3 and
+  r4 art tied /WP (IO2) and /HOLD (IO3) to 3V3 "to remove two routing
+  obligations". That conflicts with the firmware plan, whose quad
+  instructions transfer data on IO0–IO3 (Winbond datasheet: Quad Page
+  Program, Quad Read). Decision: IO2 goes to QSPI_SD2 and IO3 to
+  QSPI_SD3, as `docs/PINMAP.md` and art r6 show; the 3V3 ties are
+  superseded.
 
 ## Decisions (2026-12-24)
 

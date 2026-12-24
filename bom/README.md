@@ -13,6 +13,6 @@ Local facts:
 - Findings **F1–F6** live in `BOM.md` § Verified findings and in the master
   rules' Open Items table — they refute parts of the history text
   (W25Q256JV package, J1 plug, ATECC608B status, D1 replaced, missing USB
-  27 Ω, swapped USB labels, flash IO2/IO3 wiring). Resolve before any fab release (Hard Rule 11).
+  27 Ω, swapped USB labels, flash IO2/IO3 wiring, since closed as data lines). Resolve before any fab release (Hard Rule 11).
 - Quantities are per-board estimates from the Rev A netlist; final counts
   come from the KiCad BOM export once the project exists.

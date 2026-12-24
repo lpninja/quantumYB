@@ -12,8 +12,8 @@ started (the fork lands in `firmware/` first).
 Both need Google Chrome and Node 22 or newer:
 
 ```
-node tests/viz_check.mjs docs/visualizations/revB_r5.html /tmp/viz-shots
-node tests/viz_render.mjs docs/visualizations/revB_r5.html top.png bottom.png
+node tests/viz_check.mjs docs/visualizations/revB_r6.html /tmp/viz-shots
+node tests/viz_render.mjs docs/visualizations/revB_r6.html top.png bottom.png
 ```
 
 The check was shown to fail on copies with a removed layer, a removed

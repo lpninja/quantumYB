@@ -53,6 +53,9 @@ The pad-to-flash-pin pairing follows the SSI bit order (SD0 is data bit 0)
 and Winbond's IO0–IO3 names. Neither datasheet on disk draws the pairing, so
 it is `[pairing unverified]` until checked against a reference schematic.
 
+IO2 and IO3 are data lines, not 3V3 ties (finding F7, decided
+2026-12-24): the quad reads in the firmware plan need all four.
+
 U2 order code/package is open (finding F1 — no SOIC-8 exists); the IO names
 above are package-independent.
 
@@ -101,7 +104,6 @@ ordering suffix's pin numbering before layout (fab-checklist §1).
 | Item | Status |
 |------|--------|
 | D1 green/blue brightness on the 3.3 V rail | 3.2 V typical forward voltage leaves about 0.1 V headroom — confirm at bring-up. Fallback: anodes to VBUS with low-side MOSFETs (a 3.3 V GPIO high cannot switch off a 5 V-referenced LED) |
-| Flash IO2 and IO3 wiring (**F7**) | The r3 and r4 drawings tie /WP (IO2) and /HOLD (IO3) to 3V3, but the firmware plan's quad reads need them as data lines. This map and art r5 connect them to QSPI_SD2/SD3; the decision is still open. |
 | 27 Ω USB series resistors ×2 | **missing from Rev A/B design (F5)** — add R_USB, R_USB2 27 Ω 0603 between J1 and U1 p46/p47 |
 | BOOTSEL (SW1 tactile vs test pads) | undecided — pads preferred for Rev B tail space; QFN pin/pad plan TBD at schematic |
 | SWD (SWCLK/SWDIO) test points | not in Rev A netlist — add TP pair before fab (firmware-bringup §0 needs recovery access) |

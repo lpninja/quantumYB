@@ -70,9 +70,8 @@ in `bom/BOM.md` § Verified findings, `docs/PINMAP.md`):
 - **F7**: the r3 and r4 art tie flash IO2 (/WP) and IO3 (/HOLD) to 3V3
   "to remove two routing obligations", but the firmware plan relies on
   quad reads, and Winbond's datasheet transfers quad data on IO0–IO3.
-  The first art (r1) wired all four to the RP2040. Open decision:
-  confirm quad wiring (r5 draws IO2/IO3 to QSPI_SD2/SD3) or drop quad
-  mode.
+  The first art (r1) wired all four to the RP2040. Closed the same day
+  by user decision: IO2 and IO3 are data lines (entry below).
 - Verified-correct pins added to PINMAP: USB 46/47, XIN/XOUT 20/21,
   QSPI bank 51–56 (Table 637).
 
@@ -114,6 +113,19 @@ in `bom/BOM.md` § Verified findings, `docs/PINMAP.md`):
   with a removed layer, a removed tooltip and a label pushed off the
   drawing. The rendered image was not inspected by eye.
 
+### 2026-12-24 — F7 closed (user decision): flash IO2 and IO3 are data lines
+
+- IO2 (/WP) connects to RP2040 QSPI_SD2 and IO3 (/HOLD, or /RESET on
+  SOIC-16) to QSPI_SD3, as the firmware plan's quad reads require. The
+  3V3 ties in the r3 and r4 art are superseded.
+- Recorded in `docs/PINMAP.md` and `bom/BOM.md`; removed from the open
+  items of the master rules.
+- New drawing `docs/visualizations/revB_r6.html`: identical to r5 except
+  that F7 is no longer marked as open (tag and table row removed). Static
+  renders `revB_r6_top.png`, `revB_r6_bottom.png` replace r5's in the
+  README. Browser-checked with `tests/viz_check.mjs`; not inspected by
+  eye.
+
 ### Rev C — planned (not started)
 
 - RP2350 migration per history; blocked on Rev B fab + findings F1–F7
@@ -125,5 +137,5 @@ in `bom/BOM.md` § Verified findings, `docs/PINMAP.md`):
 ML-DSA COSE ID · BOOTSEL SW1 vs pads · U2 package (F1) · J1 replacement +
 board thickness (F2) · U4 NRND decision (F3) · D1 brightness bench check · USB 27 Ω
 (F5, drawn in r5, not yet in a schematic) · datasheet pin numbers at
-schematic entry (F6) · flash IO2/IO3 wiring (F7) · electrode size ·
+schematic entry (F6) · electrode size ·
 KiCad/gerbers/firmware/case not started.

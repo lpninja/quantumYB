@@ -8,12 +8,12 @@ stage** — no KiCad project, no firmware fork, no Gerbers yet.
 Ed25519 is the default algorithm. ML-DSA-44 is offered to relying parties
 that ask for it; most websites accept only classical algorithms today.
 
-![Top view of the Rev B board, drawing iteration r5](docs/visualizations/revB_r5_top.png)
+![Top view of the Rev B board, drawing iteration r6](docs/visualizations/revB_r6_top.png)
 
-![Bottom view of the Rev B board, drawing iteration r5](docs/visualizations/revB_r5_bottom.png)
+![Bottom view of the Rev B board, drawing iteration r6](docs/visualizations/revB_r6_bottom.png)
 
-Board drawing, iteration r5: a schematic view with component bodies not to
-scale. The [interactive page](docs/visualizations/revB_r5.html) has layer
+Board drawing, iteration r6: a schematic view with component bodies not to
+scale. The [interactive page](docs/visualizations/revB_r6.html) has layer
 toggles and a tooltip for every part, and lists the items that are still
 undecided.
 
@@ -45,7 +45,7 @@ findings win.
 | `hardware/` | `kicad/` (empty), `datasheets/` (12 PDFs + index README), `gerbers/` (empty) |
 | `firmware/` | Planned pico-fido fork — not started |
 | `bom/` | `BOM.md` + findings F1–F7 |
-| `docs/` | `PINMAP.md`, `REVISIONS.md`, `visualizations/` (board drawings r4 and r5) |
+| `docs/` | `PINMAP.md`, `REVISIONS.md`, `visualizations/` (board drawings r4 to r6) |
 | `mechanical/` | Planned OpenSCAD case — not started |
 | `tests/` | Scripts that check the board drawing and render its images |
 
