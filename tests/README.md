@@ -1,8 +1,25 @@
 # tests/
 
-Test assets for firmware and hardware bring-up. **Not started** — the fork
-lands in `firmware/` first; this folder holds host-side harnesses,
-probe scripts, and gate definitions.
+Host-side scripts and, later, bring-up harnesses. So far it holds the two
+scripts for the board drawing; the firmware bring-up harness is not
+started (the fork lands in `firmware/` first).
+
+| Script | What it does |
+|--------|--------------|
+| `viz_check.mjs` | Opens a board drawing page in headless Chrome and checks it: all five layer toggles hide and restore their layer, every component tooltip highlights on hover, no text runs outside the drawing, no two labels overlap, console empty. Exit code 0 means pass. |
+| `viz_render.mjs` | Renders the top and bottom board views of a drawing page to PNG files (the README images). |
+
+Both need Google Chrome and Node 22 or newer:
+
+```
+node tests/viz_check.mjs docs/visualizations/revB_r5.html /tmp/viz-shots
+node tests/viz_render.mjs docs/visualizations/revB_r5.html top.png bottom.png
+```
+
+The check was shown to fail on copies with a removed layer, a removed
+tooltip and a label pushed off the drawing. The scripts report on
+structure and behaviour only; they do not judge whether the drawing looks
+right.
 
 Local facts:
 

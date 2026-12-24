@@ -51,7 +51,7 @@ section. Datasheet citations point into `hardware/datasheets/`.
 
 ### 2026-12-24 — datasheet verification pass (this session)
 
-Verified against downloaded PDFs; findings **F1–F6** (details + citations
+Verified against downloaded PDFs; findings **F1–F7** (details + citations
 in `bom/BOM.md` § Verified findings, `docs/PINMAP.md`):
 
 - **F1**: W25Q256JV has no SOIC-8 order code (Rev R §9.9) → Rev B
@@ -65,7 +65,14 @@ in `bom/BOM.md` § Verified findings, `docs/PINMAP.md`):
   requires on each line ("direct, no components" in Rev A netlist is a
   violation, not an simplification).
 - **F6**: r4 art labels D−/D+ swapped vs datasheet (art says D− p47,
-  D+ p46; datasheet: p47 = USB_DP, p46 = USB_DM).
+  D+ p46; datasheet: p47 = USB_DP, p46 = USB_DM). Corrected in art r5;
+  the schematic still has to be entered with the datasheet pin numbers.
+- **F7**: the r3 and r4 art tie flash IO2 (/WP) and IO3 (/HOLD) to 3V3
+  "to remove two routing obligations", but the firmware plan relies on
+  quad reads, and Winbond's datasheet transfers quad data on IO0–IO3.
+  The first art (r1) wired all four to the RP2040. Open decision:
+  confirm quad wiring (r5 draws IO2/IO3 to QSPI_SD2/SD3) or drop quad
+  mode.
 - Verified-correct pins added to PINMAP: USB 46/47, XIN/XOUT 20/21,
   QSPI bank 51–56 (Table 637).
 
@@ -82,12 +89,34 @@ in `bom/BOM.md` § Verified findings, `docs/PINMAP.md`):
   pico-fido's WS2812 one-wire driver.
 - Rejected alternatives and the origin caveat (HQ country vs country of
   manufacture) are recorded in `bom/BOM.md` § Decisions.
-- Not yet reflected: the r4 art still draws D1 as a WS2812B — fix on next
-  art regen (Hard Rule 15).
+- Reflected in art r5 (next entry).
+
+### 2026-12-24 — art iteration r5 (drawing regenerated)
+
+- New file `docs/visualizations/revB_r5.html`; r4 stays on disk as the
+  previous iteration. Static renders for the README:
+  `revB_r5_top.png`, `revB_r5_bottom.png`.
+- Carries the corrections above into the drawing: D1 as the Würth RGB LED
+  with three PWM lines and series resistors; 27 Ω resistors on both USB
+  data lines; D− and D+ pin numbers corrected (46 and 47); test points
+  named; the U4 ground stub shortened to clear a new trace.
+- Stale claims removed: the flash caption and table no longer say the
+  ML-DSA secret is stored in flash, and the page title no longer says
+  "quantum-secure".
+- The flash is drawn with a dashed outline because its package is
+  undecided (F1), and its IO2/IO3 pins are drawn as data lines (F7).
+- The Rev A electrode size is shown as a dashed box over the pad as
+  drawn, so the drift is visible; the size itself is still open.
+- Checked in Chrome with `tests/viz_check.mjs`: all five layer toggles
+  hide and restore their layer, all 11 component tooltips highlight on
+  hover, 56 labels sit inside the drawing with none overlapping another,
+  and the console is empty. The same check was shown to fail on copies
+  with a removed layer, a removed tooltip and a label pushed off the
+  drawing. The rendered image was not inspected by eye.
 
 ### Rev C — planned (not started)
 
-- RP2350 migration per history; blocked on Rev B fab + findings F1–F6
+- RP2350 migration per history; blocked on Rev B fab + findings F1–F7
   resolution.
 
 ## Open items (master rules' Open Items table is the tracker)
@@ -95,4 +124,6 @@ in `bom/BOM.md` § Verified findings, `docs/PINMAP.md`):
 ξ slot index · corrected 128 B config image · electrode dimension drift ·
 ML-DSA COSE ID · BOOTSEL SW1 vs pads · U2 package (F1) · J1 replacement +
 board thickness (F2) · U4 NRND decision (F3) · D1 brightness bench check · USB 27 Ω
-(F5) · art swap fix (F6) · KiCad/gerbers/firmware/case not started.
+(F5, drawn in r5, not yet in a schematic) · datasheet pin numbers at
+schematic entry (F6) · flash IO2/IO3 wiring (F7) · electrode size ·
+KiCad/gerbers/firmware/case not started.

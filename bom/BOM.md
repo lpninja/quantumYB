@@ -64,9 +64,16 @@ headquarters (well-established public facts, not datasheet-sourced).
   resistor on **each** of D+/D− (two separate statements in the PDF); the
   Rev A netlist wires both "direct, no components". Add R_USB/R_USB2 before
   fab; USB may enumerate but out of spec (reflections/EMI).
-- **F6 — r4 art USB labels swapped:** art shows "D− p47" / "D+ p46";
-  datasheet pin table: p47 = USB_DP, p46 = USB_DM. Art is not the netlist —
-  fix at schematic entry and on next art regen.
+- **F6 — USB pin labels swapped in the r4 art:** art showed "D− p47" /
+  "D+ p46"; datasheet pin table: p47 = USB_DP, p46 = USB_DM. Art is not
+  the netlist — corrected in art r5; the datasheet pin numbers still have
+  to be used at schematic entry.
+- **F7 — flash IO2/IO3 wiring conflicts with quad reads:** the r3 and r4
+  art tie /WP (IO2) and /HOLD (IO3) to 3V3 "to remove two routing
+  obligations". The firmware plan uses quad instructions, which Winbond's
+  datasheet says transfer data on IO0–IO3 (Quad Page Program, Quad Read).
+  Open decision: wire IO2/IO3 to QSPI_SD2/SD3 as `docs/PINMAP.md` and
+  art r5 now show, or drop quad mode and keep the 3V3 ties.
 
 ## Decisions (2026-12-24)
 

@@ -19,7 +19,8 @@ Local facts:
   (Hard Rule 2).
 - Findings **F1–F6** (2026-12-24 verification pass) contradict parts of the
   history text: U2 package, J1 plug, U4 status, D1 replaced, missing USB
-  27 Ω, swapped art labels. Tracked in the master Open Items table; the
+  27 Ω, swapped USB labels, flash IO2/IO3 wiring (F7). Tracked in the
+  master Open Items table; the
   history stays untouched (Hard Rule 1).
 - Board Rev B spec: 44.0×16.0 mm, 2-layer, 1.0 mm FR4, 1 oz, ENIG — but
   finding F2 may force 1.2–1.6 mm for a compatible USB plug.

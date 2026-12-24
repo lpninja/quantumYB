@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>quantumYB Rev B — Top + Bottom (art r5)</title>
+<style>
+:root{--bg:#14161a;--panel:#1d2126;--edge:#2c333b;--copper:#c99a45;--gold:#eed188;--silk:#e8e8e8;--dm:#4fc3f7;--dp:#ffb74d;--acc:#7fd18a;--gndvia:#7a9cc4;--plane:#17372a;--i2c:#ce93d8;--ledb:#8aa7ff;--open:#ffd88a;--warn:#d16060}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#cfd6dd;font-family:"SF Mono",Consolas,monospace;display:flex;flex-direction:column;align-items:center;padding:24px}
+h1{font-size:15px;letter-spacing:.12em;color:var(--acc);margin:0 0 4px;text-align:center}
+h2.view{font-size:12px;letter-spacing:.15em;color:#93a0ab;margin:22px 0 8px}
+.sub{font-size:11px;color:#7c8792;margin-bottom:18px;text-align:center;max-width:900px;line-height:1.5}
+.toolbar{display:flex;gap:14px;background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px 16px;margin-bottom:16px;font-size:12px;flex-wrap:wrap;justify-content:center}
+.toolbar label{cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}
+.toolbar input{accent-color:var(--acc)}
+.boardwrap{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:28px 34px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+svg{display:block}
+.legend{display:flex;gap:16px;margin-top:16px;font-size:11px;color:#93a0ab;flex-wrap:wrap;justify-content:center;max-width:900px}
+.chip{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.layer{transition:opacity .25s}
+.hidden{opacity:0;pointer-events:none}
+g.comp:hover .body{stroke:#fff;stroke-width:1.4}
+.tables{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+table{border-collapse:collapse;font-size:11px;color:#aab6c0}
+th{color:var(--acc);text-align:left;font-weight:bold;padding:3px 12px 3px 0;border-bottom:1px solid #2c333b}
+td{padding:3px 12px 3px 0;border-bottom:1px solid #22282e;vertical-align:top}
+caption{caption-side:top;text-align:left;font-size:11px;color:#e8e8e8;font-weight:bold;padding-bottom:4px}
+.note{font-size:10.5px;color:#7c8792;margin-top:14px;max-width:860px;line-height:1.6}
+.note b{color:#aab6c0}
+.open{color:var(--open)}
+</style>
+</head>
+<body>
+<h1>QUANTUMYB &mdash; REV B &middot; POST-QUANTUM READY (ML-DSA-44 + ED25519 HYBRID) &middot; PAPER DESIGN</h1>
+<div class="sub">44.0 &times; 16.0 mm &middot; board art iteration <b>r5</b> (2026-12-24) &middot; schematic drawing, component bodies not to scale &middot; reflects datasheet findings F1&ndash;F7 &middot; nothing has been fabricated, ML-DSA is offered only to relying parties that ask for it (Ed25519 stays the default)</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+<rect width="8" height="8" fill="#0d1710"/>
+<line x1="0" y1="0" x2="0" y2="8" stroke="#16281b" stroke-width="2"/>
+</pattern>
+<linearGradient id="padshine" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f6e3a8"/>
+<stop offset="1" stop-color="#caa04f"/>
+</linearGradient>
+</defs>
+</svg>
+
+<h2 class="view">TOP VIEW (component side)</h2>
+<div class="toolbar">
+<label><input type="checkbox" id="lyr-copper" checked> Copper</label>
+<label><input type="checkbox" id="lyr-comps" checked> Components</label>
+<label><input type="checkbox" id="lyr-silk" checked> Labels</label>
+<label><input type="checkbox" id="lyr-vias" checked> Vias</label>
+<label><input type="checkbox" id="lyr-keep" checked> Keep-outs</label>
+</div>
+<div class="boardwrap">
+<svg id="top" width="750" height="330" viewBox="-30 -30 500 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="quantumYB Rev B top view, art r5">
+<!-- board outline: hatched top GND pour -->
+<rect x="0" y="0" width="440" height="160" rx="5" fill="url(#hatch)" stroke="#3a4550" stroke-width="1.5"/>
+<rect x="-26" y="30" width="26" height="100" fill="#0a0d10" stroke="#3a4550" stroke-width="1" stroke-dasharray="4 3"/>
+
+<!-- ================= COPPER ================= -->
+<g id="copper" class="layer">
+<!-- J1 pads -->
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".8">
+<rect x="6" y="52" width="40" height="8" rx="2"/>
+<rect x="6" y="68" width="40" height="8" rx="2"/>
+<rect x="6" y="84" width="40" height="8" rx="2"/>
+<rect x="6" y="100" width="40" height="8" rx="2"/>
+<circle cx="52" cy="22" r="7"/>
+<circle cx="52" cy="138" r="7"/>
+</g>
+<!-- VBUS to LDO, GND stub -->
+<polyline points="46,56 96,56 100,52 100,40" fill="none" stroke="var(--copper)" stroke-width="3"/>
+<line x1="46" y1="104" x2="46" y2="124" stroke="var(--copper)" stroke-width="3"/>
+<line x1="46" y1="104" x2="46" y2="124" stroke="var(--gndvia)" stroke-width="7" opacity=".35"/>
+<!-- USB pair with 27 ohm series resistors at each line (datasheet requirement, F5) -->
+<line x1="46" y1="72" x2="110" y2="72" stroke="var(--dm)" stroke-width="3"/>
+<line x1="126" y1="72" x2="167" y2="72" stroke="var(--dm)" stroke-width="3"/>
+<line x1="46" y1="88" x2="110" y2="88" stroke="var(--dp)" stroke-width="3"/>
+<line x1="126" y1="88" x2="167" y2="88" stroke="var(--dp)" stroke-width="3"/>
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".6">
+<rect x="110" y="70" width="4" height="4"/>
+<rect x="122" y="70" width="4" height="4"/>
+<rect x="110" y="86" width="4" height="4"/>
+<rect x="122" y="86" width="4" height="4"/>
+</g>
+<!-- U1 pads: left edge (46 D-, 47 D+, 18/25/19 LED, 26/27 touch) -->
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".6">
+<rect x="167" y="70" width="7" height="4"/>
+<rect x="167" y="86" width="7" height="4"/>
+<rect x="167" y="91" width="7" height="4"/>
+<rect x="167" y="97" width="7" height="4"/>
+<rect x="167" y="103" width="7" height="4"/>
+<rect x="167" y="108" width="7" height="4"/>
+<rect x="167" y="116" width="7" height="4"/>
+<!-- right edge (51 SD3, 56 SS, 55 SD1, 54 SD2) -->
+<rect x="226" y="52" width="7" height="4"/>
+<rect x="226" y="60" width="7" height="4"/>
+<rect x="226" y="68" width="7" height="4"/>
+<rect x="226" y="76" width="7" height="4"/>
+<!-- top edge (I2C) -->
+<rect x="214" y="42" width="8" height="4"/>
+<rect x="224" y="42" width="8" height="4"/>
+<!-- bottom edge (52 CLK, 53 IO0) -->
+<rect x="192" y="107" width="8" height="4"/>
+<rect x="206" y="107" width="8" height="4"/>
+</g>
+<rect x="176" y="51" width="48" height="58" fill="rgba(201,154,69,.18)"/>
+<!-- QSPI: all four data lines plus clock and chip select (F7: IO2/IO3 now drawn as data lines) -->
+<polyline points="233,54 240,54 240,56 312,56 312,108 298,108" fill="none" stroke="var(--copper)" stroke-width="2.5"/>
+<polyline points="233,62 252,62 252,98.5 258,98.5" fill="none" stroke="var(--copper)" stroke-width="2.5"/>
+<polyline points="233,70 248,70 248,111.5 258,111.5" fill="none" stroke="var(--copper)" stroke-width="2.5"/>
+<polyline points="233,78 244,78 244,124.5 258,124.5" fill="none" stroke="var(--copper)" stroke-width="2.5"/>
+<polyline points="196,109 196,149 305,149 305,124.5 298,124.5" fill="none" stroke="var(--copper)" stroke-width="2.5"/>
+<polyline points="210,109 210,145 290,145" fill="none" stroke="var(--copper)" stroke-width="2.5"/>
+<!-- U2 supply: C8 100 nF and C9 10 uF at VCC, GND to plane -->
+<polyline points="298,96 304,96 304,75 294,75" fill="none" stroke="var(--copper)" stroke-width="2"/>
+<polyline points="258,137.5 254,137.5" fill="none" stroke="var(--copper)" stroke-width="2"/>
+<!-- I2C bus U1 to U4, pull-ups R2/R3 on a local 3V3 spur -->
+<polyline points="218,44 218,13 246,13" fill="none" stroke="var(--i2c)" stroke-width="2.5"/>
+<polyline points="228,44 228,23 246,23" fill="none" stroke="var(--i2c)" stroke-width="2.5"/>
+<line x1="200" y1="4" x2="240" y2="4" stroke="var(--copper)" stroke-width="2"/>
+<line x1="218" y1="8" x2="218" y2="4" stroke="var(--copper)" stroke-width="2"/>
+<line x1="228" y1="8" x2="228" y2="4" stroke="var(--copper)" stroke-width="2"/>
+<circle cx="218" cy="8" r="4" fill="none" stroke="var(--copper)" stroke-width="1.5"/>
+<circle cx="228" cy="8" r="4" fill="none" stroke="var(--copper)" stroke-width="1.5"/>
+<!-- U4 supply stubs -->
+<polyline points="280,10 280,7 240,7 240,4" fill="none" stroke="var(--copper)" stroke-width="2"/>
+<polyline points="280,46 280,52 254,52" fill="none" stroke="var(--copper)" stroke-width="2"/>
+<!-- U4 pads (SOIC-8; numbering to verify against the chosen ordering suffix) -->
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".7">
+<rect x="246" y="10" width="12" height="6" rx="1.5"/>
+<rect x="246" y="20" width="12" height="6" rx="1.5"/>
+<rect x="246" y="30" width="12" height="6" rx="1.5"/>
+<rect x="246" y="40" width="12" height="6" rx="1.5"/>
+<rect x="274" y="10" width="12" height="6" rx="1.5"/>
+<rect x="274" y="20" width="12" height="6" rx="1.5"/>
+<rect x="274" y="30" width="12" height="6" rx="1.5"/>
+<rect x="274" y="40" width="12" height="6" rx="1.5"/>
+</g>
+<!-- U2 decoupling -->
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".6">
+<rect x="278" y="64" width="8" height="6"/>
+<rect x="278" y="72" width="8" height="6"/>
+<rect x="286" y="64" width="8" height="6"/>
+<rect x="286" y="72" width="8" height="6"/>
+</g>
+<!-- crystal and load caps -->
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".7">
+<rect x="176" y="30" width="8" height="12" rx="1.5"/>
+<rect x="202" y="30" width="8" height="12" rx="1.5"/>
+</g>
+<!-- LDO and its caps -->
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".6">
+<rect x="88" y="20" width="8" height="6"/>
+<rect x="98" y="20" width="8" height="6"/>
+<rect x="88" y="34" width="8" height="6"/>
+<rect x="112" y="27" width="8" height="6"/>
+<rect x="122" y="27" width="8" height="6"/>
+</g>
+<!-- D1 RGB LED (6 pads, turned so the cathodes face U1); anodes on +3V3 -->
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".7">
+<rect x="79" y="101" width="9" height="6"/>
+<rect x="79" y="113" width="9" height="6"/>
+<rect x="79" y="125" width="9" height="6"/>
+<rect x="127" y="101" width="9" height="6"/>
+<rect x="127" y="113" width="9" height="6"/>
+<rect x="127" y="125" width="9" height="6"/>
+</g>
+<g fill="none" stroke="var(--copper)" stroke-width="2">
+<polyline points="75,99 75,128"/>
+<line x1="75" y1="104" x2="79" y2="104"/>
+<line x1="75" y1="116" x2="79" y2="116"/>
+<line x1="75" y1="128" x2="79" y2="128"/>
+</g>
+<rect x="72" y="94" width="6" height="5" fill="var(--copper)"/>
+<!-- R_LED resistors between D1 cathodes and U1 -->
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".6">
+<rect x="137" y="102" width="3" height="4"/>
+<rect x="145" y="102" width="3" height="4"/>
+<rect x="137" y="114" width="3" height="4"/>
+<rect x="145" y="114" width="3" height="4"/>
+<rect x="137" y="126" width="3" height="4"/>
+<rect x="145" y="126" width="3" height="4"/>
+</g>
+<line x1="136" y1="104" x2="137" y2="104" stroke="var(--acc)" stroke-width="1.5"/>
+<line x1="136" y1="116" x2="137" y2="116" stroke="var(--dp)" stroke-width="1.5"/>
+<line x1="136" y1="128" x2="137" y2="128" stroke="var(--ledb)" stroke-width="1.5"/>
+<polyline points="148,104 150,104 150,93 167,93" fill="none" stroke="var(--acc)" stroke-width="1.5"/>
+<polyline points="148,116 153,116 153,99 167,99" fill="none" stroke="var(--dp)" stroke-width="1.5"/>
+<polyline points="148,128 156,128 156,105 167,105" fill="none" stroke="var(--ledb)" stroke-width="1.5"/>
+<polyline points="153,116 153,119.5" fill="none" stroke="var(--dp)" stroke-width="1.5"/>
+<!-- touch sense chain: drive via R_t, sample via C_ext, pour-voided lane -->
+<polyline points="167,110 160,110 160,155 286,155" fill="none" stroke="var(--copper)" stroke-width="4"/>
+<polyline points="304,155 313,155 313,90 330,90" fill="none" stroke="var(--copper)" stroke-width="4"/>
+<polyline points="167,118 160,118" fill="none" stroke="var(--copper)" stroke-width="4"/>
+<polyline points="313,96 304,96" fill="none" stroke="var(--copper)" stroke-width="3"/>
+<polyline points="313,90 313,88" fill="none" stroke="var(--copper)" stroke-width="3"/>
+<!-- guard ring and electrode -->
+<path d="M 320 8 H 436 V 152 H 320" fill="none" stroke="var(--copper)" stroke-width="6" opacity=".85"/>
+<line x1="320" y1="8" x2="320" y2="64" stroke="var(--copper)" stroke-width="6" opacity=".85"/>
+<line x1="320" y1="96" x2="320" y2="152" stroke="var(--copper)" stroke-width="6" opacity=".85"/>
+<rect x="330" y="20" width="95" height="120" rx="8" fill="url(#padshine)" stroke="#a67c2e" stroke-width="1"/>
+<!-- sense discretes -->
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".6">
+<rect x="286" y="152" width="8" height="6"/>
+<rect x="296" y="152" width="8" height="6"/>
+<rect x="296" y="93" width="8" height="6"/>
+<rect x="304" y="93" width="8" height="6"/>
+</g>
+<!-- test points -->
+<g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".8">
+<circle cx="58" cy="56" r="5"/>
+<circle cx="122" cy="10" r="5"/>
+<circle cx="246" cy="62" r="4"/>
+<circle cx="180" cy="18" r="5"/>
+<circle cx="272" cy="152" r="5"/>
+<circle cx="313" cy="84" r="4"/>
+<circle cx="153" cy="123" r="3.5"/>
+</g>
+<polyline points="122,27 122,15" fill="none" stroke="var(--copper)" stroke-width="2"/>
+<polyline points="180,30 180,23" fill="none" stroke="var(--copper)" stroke-width="2"/>
+</g>
+
+<!-- ================= KEEP-OUTS ================= -->
+<g id="keep" class="layer" fill="none">
+<rect x="300" y="84" width="46" height="74" stroke="#d16060" stroke-width="1.2" stroke-dasharray="5 3"/>
+<rect x="156" y="144" width="152" height="15" stroke="#d16060" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>
+<rect x="322" y="4" width="120" height="152" stroke="#d16060" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/>
+</g>
+
+<!-- ================= VIAS ================= -->
+<g id="vias" class="layer">
+<g fill="var(--copper)" stroke="#7a5a22" stroke-width=".6">
+<circle cx="66" cy="28" r="3.2"/>
+<circle cx="144" cy="28" r="3.2"/>
+<circle cx="236" cy="26" r="3.2"/>
+<circle cx="300" cy="26" r="3.2"/>
+<circle cx="66" cy="132" r="3.2"/>
+<circle cx="120" cy="155" r="3.2"/>
+<circle cx="430" cy="14" r="3.2"/>
+<circle cx="430" cy="146" r="3.2"/>
+</g>
+<g fill="#0a0d10">
+<circle cx="66" cy="28" r="1.4"/>
+<circle cx="144" cy="28" r="1.4"/>
+<circle cx="236" cy="26" r="1.4"/>
+<circle cx="300" cy="26" r="1.4"/>
+<circle cx="66" cy="132" r="1.4"/>
+<circle cx="120" cy="155" r="1.4"/>
+<circle cx="430" cy="14" r="1.4"/>
+<circle cx="430" cy="146" r="1.4"/>
+</g>
+<g fill="none" stroke="var(--gndvia)" stroke-width="1.2">
+<circle cx="46" cy="124" r="3.8"/>
+<circle cx="252" cy="137.5" r="3.4"/>
+<circle cx="312" cy="134" r="3.4"/>
+<circle cx="360" cy="152" r="3.4"/>
+<circle cx="400" cy="152" r="3.4"/>
+<circle cx="360" cy="8" r="3.4"/>
+<circle cx="400" cy="8" r="3.4"/>
+<circle cx="252" cy="52" r="3.4"/>
+</g>
+<g fill="var(--gndvia)">
+<circle cx="46" cy="124" r="1.6"/>
+<circle cx="252" cy="137.5" r="1.5"/>
+<circle cx="312" cy="134" r="1.5"/>
+<circle cx="360" cy="152" r="1.5"/>
+<circle cx="400" cy="152" r="1.5"/>
+<circle cx="360" cy="8" r="1.5"/>
+<circle cx="400" cy="8" r="1.5"/>
+<circle cx="252" cy="52" r="1.5"/>
+</g>
+</g>
+
+<!-- ================= COMPONENTS ================= -->
+<g id="comps" class="layer">
+<g class="comp">
+<title>U1 &#8212; RP2040 (QFN-56). Runs the pico-fido fork with ML-DSA-44 and Ed25519. Pin numbers on the pads are taken from the RP2040 datasheet pin table.</title>
+<rect class="body" x="176" y="51" width="48" height="58" rx="4" fill="#20262c" stroke="#59636d" stroke-width="1"/>
+<circle cx="181" cy="56" r="2.2" fill="#11151a"/>
+</g>
+<g class="comp">
+<title>U2 &#8212; W25Q256JV 32 MB flash (OPEN, F1). No SOIC-8 order code exists for this part: the package (SOIC-16, WSON-8 or another) is still to be chosen, so this outline is dashed. It stores public keys and records only; the ML-DSA secret never lives here. IO2 and IO3 are drawn as data lines because the firmware plan uses quad reads (OPEN, F7).</title>
+<rect class="body" x="258" y="88" width="40" height="58" rx="2" fill="rgba(209,96,96,.08)" stroke="var(--warn)" stroke-width="1" stroke-dasharray="3 2"/>
+</g>
+<g class="comp">
+<title>U4 &#8212; ATECC608B secure element (I2C, address 0xC0). Holds the 32-byte ML-DSA seed; the expanded key is rebuilt in SRAM for each signature and then erased. Microchip lists the part as not recommended for new designs (OPEN, F3) and the pin numbering still has to be checked against the ordered suffix.</title>
+<rect class="body" x="258" y="10" width="16" height="36" rx="2" fill="#1d232b" stroke="#59636d" stroke-width="1"/>
+<circle cx="262" cy="14" r="1.6" fill="#000"/>
+</g>
+<g class="comp">
+<title>U3 &#8212; AP2112K-3.3 linear regulator: USB 5 V down to 3.3 V.</title>
+<rect class="body" x="88" y="22" width="18" height="16" fill="#1a1e23" stroke="#59636d" stroke-width="1"/>
+</g>
+<g class="comp">
+<title>D1 &#8212; W&#252;rth WL-SFTW 150505M173300 RGB LED (replaced the WS2812B). Green pin 5, red pin 3 and blue pin 1 are the cathodes; anodes 6, 4, 2 sit on 3.3 V. Each colour is driven by its own PWM line from the RP2040 (active low). Green and blue run with almost no voltage headroom on a 3.3 V rail, so brightness is to be checked on the bench.</title>
+<rect class="body" x="88" y="98" width="40" height="36" rx="3" fill="#e9ecef" stroke="#8a8f94" stroke-width="1"/>
+<circle cx="100" cy="104" r="2.6" fill="var(--acc)"/>
+<circle cx="100" cy="116" r="2.6" fill="var(--dp)"/>
+<circle cx="100" cy="128" r="2.6" fill="var(--ledb)"/>
+</g>
+<g class="comp">
+<title>R_USB &#215;2 &#8212; 27 ohm series resistors on USB D- and D+ (added in r5, F5). The RP2040 datasheet and hardware design guide require one on each line, close to the chip. The earlier drawings wired the pair straight through.</title>
+<rect class="body" x="114" y="69.5" width="8" height="5" fill="#2c2c2c" stroke="#666" stroke-width=".7"/>
+<rect class="body" x="114" y="85.5" width="8" height="5" fill="#2c2c2c" stroke="#666" stroke-width=".7"/>
+</g>
+<g class="comp">
+<title>R_LEDG, R_LEDR, R_LEDB &#8212; series resistors for the green, red and blue channels of D1 (starting values 100, 330 and 100 ohm; to be confirmed on the bench).</title>
+<rect class="body" x="140" y="102" width="5" height="4" fill="#2c2c2c" stroke="#666" stroke-width=".7"/>
+<rect class="body" x="140" y="114" width="5" height="4" fill="#2c2c2c" stroke="#666" stroke-width=".7"/>
+<rect class="body" x="140" y="126" width="5" height="4" fill="#2c2c2c" stroke="#666" stroke-width=".7"/>
+</g>
+<g class="comp">
+<title>Y1 &#8212; 12 MHz crystal (ABM8). Load capacitors are to be recomputed for the chosen crystal load specification.</title>
+<rect class="body" x="190" y="28" width="16" height="12" rx="3" fill="#8d939a" stroke="#5f646a" stroke-width="1"/>
+</g>
+<g class="comp">
+<title>R_t &#8212; 5.1 k&#937; series resistor from the touch drive pin to the electrode.</title>
+<rect class="body" x="292" y="153" width="6" height="4" fill="#2c2c2c" stroke="#666" stroke-width=".7"/>
+</g>
+<g class="comp">
+<title>C_ext &#8212; 100 pF sample capacitor on the touch sample pin.</title>
+<rect class="body" x="298" y="95" width="6" height="4" fill="#8a6d3b" stroke="#666" stroke-width=".7"/>
+</g>
+<g class="comp">
+<title>J1 &#8212; USB-A plug (OPEN, F2). The part is not chosen: both candidates from the design history are surface-mount, one is discontinued, and both want a thicker board than the 1.0 mm specified here.</title>
+<rect class="body" x="0" y="44" width="14" height="76" fill="#9aa2a9" stroke="#5f646a" stroke-width="1"/>
+</g>
+</g>
+
+<!-- ================= LABELS ================= -->
+<g id="silk" class="layer" fill="var(--silk)" font-weight="bold">
+<text x="4" y="-8" font-size="11" letter-spacing="1.5" fill="#9fb0bd">TOP SIDE &#183; SIGNALS &#183; REV B &#183; ART r5</text>
+<g font-size="5.5" fill="#3a2c08" text-anchor="middle">
+<text x="26" y="58">1 VBUS</text>
+<text x="26" y="74">2 D&#8722;</text>
+<text x="26" y="90">3 D+</text>
+<text x="26" y="106">4 GND</text>
+</g>
+<text x="16" y="44" font-size="10">J1</text>
+<text x="4" y="131" font-size="5.5" fill="var(--open)" font-weight="normal">plug not chosen (F2)</text>
+<text x="66" y="50" font-size="6" fill="#9fb0bd" font-weight="normal">VBUS</text>
+<text x="96" y="64" font-size="6" fill="#9fb0bd" font-weight="normal">R_USB 27 &#937; &#215;2 <tspan fill="var(--open)">(F5)</tspan></text>
+<text x="118" y="80" font-size="5.5" fill="var(--dm)" font-weight="normal">D&#8722; pin 46</text>
+<text x="118" y="95" font-size="5.5" fill="var(--dp)" font-weight="normal">D+ pin 47</text>
+<g font-size="5.5" fill="#9fb0bd" font-weight="normal">
+<text x="177" y="75">46</text>
+<text x="177" y="89">47</text>
+<text x="177" y="95">18</text>
+<text x="177" y="101">25</text>
+<text x="177" y="107">19</text>
+<text x="177" y="113.5">26</text>
+<text x="177" y="120.5">27</text>
+<text x="200" y="56">SD3 51</text>
+<text x="200" y="64">SS 56</text>
+<text x="200" y="72">SD1 55</text>
+<text x="200" y="80">SD2 54</text>
+<text x="184" y="104">52 CLK</text>
+<text x="205" y="104">53 IO0</text>
+</g>
+<text x="185" y="91" font-size="6.5" fill="#9fb0bd">RP2040</text>
+<text x="186" y="124" font-size="10">U1</text>
+<text x="236" y="86" font-size="6" fill="var(--open)">F7</text>
+<text x="232" y="50" font-size="5.5" fill="#9fb0bd" font-weight="normal">QSPI_CS</text>
+<text x="278" y="114" font-size="6" fill="#9fb0bd" text-anchor="middle" font-weight="normal">W25Q256JV</text>
+<text x="278" y="122" font-size="5.5" fill="var(--warn)" text-anchor="middle" font-weight="normal">package not chosen (F1)</text>
+<text x="270" y="85" font-size="6" fill="#9fb0bd" font-weight="normal">C8 &#8741; C9</text>
+<text x="294" y="14" font-size="9" fill="var(--i2c)">U4</text>
+<text x="196" y="17" font-size="5.5" fill="var(--i2c)" font-weight="normal">GP17</text>
+<text x="196" y="28" font-size="5.5" fill="var(--i2c)" font-weight="normal">GP16</text>
+<text x="207" y="10" font-size="6.5" fill="#9fb0bd" font-weight="normal">R2</text>
+<text x="234" y="10" font-size="6.5" fill="#9fb0bd" font-weight="normal">R3</text>
+<text x="76" y="19" font-size="10">U3</text>
+<text x="163" y="38" font-size="10">Y1</text>
+<text x="162" y="17" font-size="5.5" fill="#9fb0bd" font-weight="normal">XIN</text>
+<text x="130" y="12" font-size="5.5" fill="#9fb0bd" font-weight="normal">+3V3</text>
+<text x="56" y="99" font-size="6" fill="#9fb0bd" font-weight="normal">+3V3</text>
+<text x="78" y="147" font-size="9">D1</text>
+<text x="92" y="147" font-size="5.5" fill="#9fb0bd" font-weight="normal">RGB LED, 6 pads</text>
+<g font-size="4" fill="#e8e8e8" font-weight="normal">
+<text x="141" y="105.5">G</text>
+<text x="141" y="117.5">R</text>
+<text x="141" y="129.5">B</text>
+</g>
+<g font-size="4" fill="#9fb0bd" font-weight="normal">
+<text x="139" y="100">100</text>
+<text x="139" y="112">330</text>
+<text x="139" y="124">100</text>
+</g>
+<text x="140" y="136" font-size="5.5" fill="#9fb0bd" font-weight="normal">LED_R</text>
+<text x="262" y="146" font-size="6" fill="#9fb0bd" font-weight="normal">SENSE</text>
+<text x="318" y="94" font-size="5.5" fill="#9fb0bd" font-weight="normal">SAMPLE</text>
+<text x="284" y="147" font-size="8">R1</text>
+<text x="336" y="44" font-size="13" letter-spacing="4" fill="#3a2c08">TOUCH</text>
+<!-- Rev A electrode size, drawn over the current pad to show the drift -->
+<rect x="318" y="10" width="120" height="140" fill="none" stroke="var(--warn)" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="240" y="166" font-size="6.5" fill="#9fb0bd" text-anchor="middle" font-weight="normal">dashed box = electrode size in the Rev A spec (12 &#215; 14 mm)</text>
+<text x="240" y="175" font-size="6.5" fill="#9fb0bd" text-anchor="middle" font-weight="normal">solid pad = size drawn since r3 (about 9.5 &#215; 12 mm) &#8212; not reconciled</text>
+</g>
+</svg>
+</div>
+
+<h2 class="view">BOTTOM VIEW (solder side &mdash; mirrored, USB-A on the RIGHT)</h2>
+<div class="boardwrap">
+<svg id="bottom" width="750" height="330" viewBox="-30 -30 500 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="quantumYB Rev B bottom view">
+<rect x="0" y="0" width="440" height="160" rx="5" fill="var(--plane)" stroke="#3a4550" stroke-width="1.5"/>
+<text x="220" y="72" font-size="20" letter-spacing="6" fill="#1f4a38" text-anchor="middle" font-weight="bold">CONTINUOUS GND PLANE</text>
+<text x="220" y="92" font-size="6" letter-spacing="1" fill="#1f4a38" text-anchor="middle">return path for USB &#183; flood for everything else &#183; unchanged since r3</text>
+<!-- component ghosts, seen from below -->
+<g fill="none" stroke="#6b7680" stroke-width="1" stroke-dasharray="4 3" opacity=".8">
+<rect x="216" y="51" width="48" height="58" rx="4"/>
+<rect x="142" y="88" width="40" height="58" rx="2"/>
+<rect x="166" y="10" width="16" height="36" rx="2"/>
+<rect x="334" y="22" width="18" height="16"/>
+<rect x="312" y="98" width="40" height="36" rx="3"/>
+<rect x="234" y="28" width="16" height="12" rx="3"/>
+<rect x="426" y="44" width="14" height="76"/>
+<rect x="318" y="69.5" width="8" height="5"/>
+<rect x="318" y="85.5" width="8" height="5"/>
+<rect x="295" y="102" width="5" height="4"/>
+<rect x="295" y="114" width="5" height="4"/>
+<rect x="295" y="126" width="5" height="4"/>
+<circle cx="388" cy="22" r="7"/>
+<circle cx="388" cy="138" r="7"/>
+<text x="174" y="56" font-size="7" fill="#6b7680" stroke="none">U4</text>
+</g>
+<rect x="15" y="20" width="95" height="120" rx="8" fill="none" stroke="#d16060" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="16" y="145" font-size="6.5" fill="#d16060">electrode zone: plane REMOVED underneath</text>
+<rect x="125" y="149" width="160" height="11" fill="none" stroke="#d16060" stroke-width="1" stroke-dasharray="3 4" opacity=".8"/>
+<text x="205" y="170" font-size="8" fill="#d16060" text-anchor="middle">sense lane void</text>
+<g fill="none" stroke="var(--gndvia)" stroke-width="1.2">
+<circle cx="394" cy="124" r="3.8"/>
+<circle cx="188" cy="137.5" r="3.4"/>
+<circle cx="128" cy="134" r="3.4"/>
+<circle cx="80" cy="152" r="3.4"/>
+<circle cx="40" cy="152" r="3.4"/>
+<circle cx="80" cy="8" r="3.4"/>
+<circle cx="40" cy="8" r="3.4"/>
+<circle cx="188" cy="52" r="3.4"/>
+</g>
+<g fill="var(--gndvia)">
+<circle cx="394" cy="124" r="1.6"/>
+<circle cx="188" cy="137.5" r="1.5"/>
+<circle cx="128" cy="134" r="1.5"/>
+<circle cx="80" cy="152" r="1.5"/>
+<circle cx="40" cy="152" r="1.5"/>
+<circle cx="80" cy="8" r="1.5"/>
+<circle cx="40" cy="8" r="1.5"/>
+<circle cx="188" cy="52" r="1.5"/>
+</g>
+<g fill="#0e231a" stroke="#7a5a22" stroke-width=".5">
+<circle cx="10" cy="14" r="3.2"/>
+<circle cx="90" cy="14" r="3.2"/>
+<circle cx="140" cy="26" r="3.2"/>
+<circle cx="204" cy="26" r="3.2"/>
+<circle cx="296" cy="28" r="3.2"/>
+<circle cx="374" cy="28" r="3.2"/>
+<circle cx="430" cy="14" r="3.2"/>
+<circle cx="10" cy="146" r="3.2"/>
+<circle cx="374" cy="132" r="3.2"/>
+<circle cx="320" cy="155" r="3.2"/>
+<circle cx="430" cy="146" r="3.2"/>
+<circle cx="62" cy="66" r="3.2"/>
+<circle cx="228" cy="66" r="3.2"/>
+<circle cx="228" cy="110" r="3.2"/>
+<circle cx="62" cy="110" r="3.2"/>
+</g>
+<g fill="#000">
+<circle cx="10" cy="14" r="1.4"/>
+<circle cx="90" cy="14" r="1.4"/>
+<circle cx="140" cy="26" r="1.4"/>
+<circle cx="204" cy="26" r="1.4"/>
+<circle cx="296" cy="28" r="1.4"/>
+<circle cx="374" cy="28" r="1.4"/>
+<circle cx="430" cy="14" r="1.4"/>
+<circle cx="10" cy="146" r="1.4"/>
+<circle cx="374" cy="132" r="1.4"/>
+<circle cx="320" cy="155" r="1.4"/>
+<circle cx="430" cy="146" r="1.4"/>
+<circle cx="62" cy="66" r="1.4"/>
+<circle cx="228" cy="66" r="1.4"/>
+<circle cx="228" cy="110" r="1.4"/>
+<circle cx="62" cy="110" r="1.4"/>
+</g>
+<text x="4" y="-8" font-size="11" letter-spacing="1.5" fill="#9fb0bd">BOTTOM SIDE &#183; SOLID PLANE + VOIDS</text>
+</svg>
+</div>
+
+<div class="legend">
+<span><span class="chip" style="background:var(--i2c)"></span>I&sup2;C (U1 &#8596; U4)</span>
+<span><span class="chip" style="background:var(--acc)"></span>LED green (GP18)</span>
+<span><span class="chip" style="background:var(--dp)"></span>LED red (GP25)</span>
+<span><span class="chip" style="background:var(--ledb)"></span>LED blue (GP19)</span>
+<span><span class="chip" style="background:var(--dm)"></span>USB D&#8722;</span>
+<span><span class="chip" style="background:var(--dp)"></span>USB D+</span>
+<span><span class="chip" style="background:var(--copper)"></span>Trace / guard ring</span>
+<span><span class="chip" style="background:var(--gndvia)"></span>GND via</span>
+<span><span class="chip" style="background:#d16060"></span>Pour void / open item</span>
+<span><span class="chip" style="background:var(--gold)"></span>ENIG pad</span>
+</div>
+
+<div class="tables">
+<table>
+<caption>U2 W25Q256JV (32 MB) &#8212; logical pins; package not chosen (F1)</caption>
+<tr><th>Flash pin</th><th>Connects to</th></tr>
+<tr><td>/CS</td><td>RP2040 QSPI_CSn (pin 56) + R_CS 4.7 k&Omega; pull-up</td></tr>
+<tr><td>IO0 (data in)</td><td>RP2040 QSPI_SD0 (pin 53)</td></tr>
+<tr><td>IO1 (data out)</td><td>RP2040 QSPI_SD1 (pin 55)</td></tr>
+<tr><td>IO2 (/WP)</td><td>RP2040 QSPI_SD2 (pin 54) &#8212; data line for quad reads (F7)</td></tr>
+<tr><td>IO3 (/HOLD, or /RESET on SOIC-16)</td><td>RP2040 QSPI_SD3 (pin 51) &#8212; data line for quad reads (F7)</td></tr>
+<tr><td>CLK</td><td>RP2040 QSPI_SCLK (pin 52)</td></tr>
+<tr><td>VCC</td><td>3V3 + C8 100 nF &#8741; C9 10 &micro;F</td></tr>
+<tr><td>GND</td><td>plane via</td></tr>
+</table>
+<table>
+<caption>U4 ATECC608B &#8212; numbering to verify before ordering; not recommended for new designs (F3)</caption>
+<tr><th>Pin</th><th>Function</th><th>Connected to</th></tr>
+<tr><td>1</td><td>GND</td><td>plane via</td></tr>
+<tr><td>2&ndash;4</td><td>NC</td><td>&mdash;</td></tr>
+<tr><td>5</td><td>SDA</td><td>RP2040 GP17 + R2 4.7 k&Omega; pull-up</td></tr>
+<tr><td>6</td><td>SCL</td><td>RP2040 GP16 + R3 4.7 k&Omega; pull-up</td></tr>
+<tr><td>7</td><td>NC</td><td>&mdash;</td></tr>
+<tr><td>8</td><td>VCC</td><td>3V3 rail</td></tr>
+</table>
+<table>
+<caption>D1 W&uuml;rth WL-SFTW 150505M173300 &#8212; RGB LED (replaces the WS2812B)</caption>
+<tr><th>Pins</th><th>Colour</th><th>Connects to</th></tr>
+<tr><td>1 (cathode), 2 (anode)</td><td>Blue</td><td>R_LEDB 100 &Omega; &#8594; GP19 &#183; pin 2 to +3V3</td></tr>
+<tr><td>3 (cathode), 4 (anode)</td><td>Red</td><td>R_LEDR 330 &Omega; &#8594; GP25 &#183; pin 4 to +3V3</td></tr>
+<tr><td>5 (cathode), 6 (anode)</td><td>Green</td><td>R_LEDG 100 &Omega; &#8594; GP18 &#183; pin 6 to +3V3</td></tr>
+<tr><td colspan="3">Driven by PWM, on when the pin is low. Resistor values are starting points.</td></tr>
+</table>
+<table>
+<caption>Design status &#8212; paper design, nothing built yet</caption>
+<tr><th>Topic</th><th>As currently specified</th></tr>
+<tr><td>Signatures</td><td>ML-DSA-44 for relying parties that request it; Ed25519 is the default. Most websites accept only classical algorithms today. The ML-DSA algorithm ID is still a placeholder.</td></tr>
+<tr><td>Credential record</td><td>About 1.45 kB per credential, public keys only: ML-DSA public key (1,312 B) and Ed25519 public key.</td></tr>
+<tr><td>Key custody</td><td>The ML-DSA seed (32 B) is stored in U4. The expanded secret key (2,560 B) exists only in memory during signing and is erased afterwards; it is never written to flash.</td></tr>
+<tr><td>Tamper check</td><td>At every boot the RP2040 challenges U4; on mismatch the LED shows solid red and the key refuses to sign.</td></tr>
+<tr><td>Entropy</td><td>RP2040 ring-oscillator jitter mixed with the U4 random number generator.</td></tr>
+<tr><td>Storage</td><td>32 MB QSPI flash. Data above 16 MB is reached only through explicit 4-byte commands; 8,192 sectors.</td></tr>
+<tr><td>PIN / UV</td><td>HMAC-SHA-256, unchanged.</td></tr>
+</table>
+<table>
+<caption>Open items marked in this drawing</caption>
+<tr><th>Tag</th><th>What is undecided or changed</th></tr>
+<tr><td class="open">F1</td><td>Flash package: no SOIC-8 version of the W25Q256JV exists. SOIC-16, WSON-8 or a different part has to be chosen.</td></tr>
+<tr><td class="open">F2</td><td>USB-A plug: not chosen. The candidates in the design history are surface-mount, one is discontinued, and both expect a 1.2&ndash;1.6 mm board.</td></tr>
+<tr><td class="open">F3</td><td>ATECC608B is not recommended for new designs; pin numbering still to be verified.</td></tr>
+<tr><td class="open">F5</td><td>27 &Omega; USB series resistors were missing from earlier drawings and are added here.</td></tr>
+<tr><td class="open">F7</td><td>Earlier drawings tied flash IO2 and IO3 to 3V3, but the firmware plan uses quad reads that need them as data lines. This drawing shows them wired to the RP2040; the design decision is still to be confirmed.</td></tr>
+<tr><td class="open">&#8212;</td><td>Electrode size: the spec says 12 &#215; 14 mm, the drawing has used about 9.5 &#215; 12 mm since r3.</td></tr>
+</table>
+</div>
+
+<div class="note">
+<b>Art r5 (2026-12-24).</b> Changes from r4: D1 is now a W&uuml;rth RGB LED driven by three PWM lines with series resistors, replacing the WS2812B; two 27 &Omega; resistors were added to the USB data lines; the USB pin labels were corrected (D&#8722; is pin 46, D+ is pin 47 of the RP2040); the flash is drawn with a dashed outline because its package is undecided; the flash caption and table no longer say the ML-DSA secret is stored in flash, which the key-custody design rules out; flash IO2 and IO3 are drawn as data lines; test points are named; the electrode size from the Rev A spec is shown as a dashed box; the U4 ground stub was shortened and the board title no longer claims "quantum-secure". Positions are illustrative: the board outline is to scale (440 &times; 160 for 44 &times; 16 mm), component bodies are not. Once a KiCad layout exists, it supersedes this drawing.
+</div>
+
+<script>
+const ids = ["copper", "comps", "silk", "vias", "keep"];
+ids.forEach(id => {
+  document.getElementById("lyr-" + id).addEventListener("change", e => {
+    document.getElementById(id).classList.toggle("hidden", !e.target.checked);
+  });
+});
+</script>
+</body>
+</html>

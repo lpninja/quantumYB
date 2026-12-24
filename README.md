@@ -5,22 +5,38 @@ ATECC608B seed custody, 32 MB QSPI flash, capacitive-touch button,
 44.0×16.0 mm 2-layer ENIG board. Current state: **Rev B, paper-design
 stage** — no KiCad project, no firmware fork, no Gerbers yet.
 
+Ed25519 is the default algorithm. ML-DSA-44 is offered to relying parties
+that ask for it; most websites accept only classical algorithms today.
+
+![Top view of the Rev B board, drawing iteration r5](docs/visualizations/revB_r5_top.png)
+
+![Bottom view of the Rev B board, drawing iteration r5](docs/visualizations/revB_r5_bottom.png)
+
+Board drawing, iteration r5: a schematic view with component bodies not to
+scale. The [interactive page](docs/visualizations/revB_r5.html) has layer
+toggles and a tooltip for every part, and lists the items that are still
+undecided.
+
 ## Start here
 
 1. [`docs/REVISIONS.md`](docs/REVISIONS.md) — revision timeline and the
-   2026-12-24 datasheet-verification findings (F1–F6).
+   2026-12-24 datasheet-verification findings (F1–F7).
 2. [`bom/BOM.md`](bom/BOM.md) — working BOM with manufacturer-country
    column and `[unverified]` markers.
 3. [`docs/PINMAP.md`](docs/PINMAP.md) — pin and net map.
 
-## Canonical inputs (do not modify)
+## Original records (do not modify)
 
 - `history_design.txt.rtf` — the full design history. Read-only. Extract
   before reading: `textutil -convert txt -output /tmp/history.txt
   history_design.txt.rtf`, then grep/chunk the text (Hard Rules 1–2).
-- `quantum_secureFIDO Rev4.html` — r4 board art as a Cocoa HTML wrapper;
-  it shows escaped source, not the board. The renderable copy is
+- `quantum_secureFIDO Rev4.html` — the r4 board art as a Cocoa HTML
+  wrapper; it shows escaped source, not the board. Its unwrapped copy is
   [`docs/visualizations/revB_r4.html`](docs/visualizations/revB_r4.html).
+
+The earlier history text and the r4 drawing are records of what was
+decided at the time; where they disagree with the findings above, the
+findings win.
 
 ## Layout
 
@@ -28,10 +44,10 @@ stage** — no KiCad project, no firmware fork, no Gerbers yet.
 |------|----------|
 | `hardware/` | `kicad/` (empty), `datasheets/` (12 PDFs + index README), `gerbers/` (empty) |
 | `firmware/` | Planned pico-fido fork — not started |
-| `bom/` | `BOM.md` + findings F1–F6 |
-| `docs/` | `PINMAP.md`, `REVISIONS.md`, `visualizations/` |
+| `bom/` | `BOM.md` + findings F1–F7 |
+| `docs/` | `PINMAP.md`, `REVISIONS.md`, `visualizations/` (board drawings r4 and r5) |
 | `mechanical/` | Planned OpenSCAD case — not started |
-| `tests/` | Planned bring-up harness — not started |
+| `tests/` | Scripts that check the board drawing and render its images |
 
 ## Working agreements
 
