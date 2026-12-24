@@ -1,0 +1,41 @@
+# OS
+.DS_Store
+
+# Secrets — never commit (Hard Rule 13)
+.env
+.env.*
+provisioning/
+*.seed
+*recovery*phrase*
+*ioprot*key*
+
+# Python tooling
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# KiCad generated / backup artifacts
+hardware/kicad/**/*-backups/
+hardware/kicad/**/fp-info-cache
+hardware/kicad/**/*.kicad_prl
+hardware/kicad/**/_autosave-*
+hardware/kicad/**/*.lck
+
+# Firmware build outputs (fork lands later)
+firmware/**/build/
+firmware/**/*.uf2.tmp
+
+# Scratch / extracted working copies
+tmp/
+*.extracted.txt
+
+# Agent tooling stays local — never published (user decision 2026-12-24):
+# rule system, Kilo/Cursor/Cline entry points, agent session state
+/rules/
+/.cursorrules
+/.clinerules
+/AGENTS.md
+/kilo.json
+/agentdirectives.md
+/.kilo/

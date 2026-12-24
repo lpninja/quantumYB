@@ -1,0 +1,398 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;title&gt;Hackberry FIDO Rev B — Top + Bottom (PQ Hybrid)&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg:#14161a; --panel:#1d2126; --edge:#2c333b;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--copper:#c99a45; --gold:#eed188; --silk:#e8e8e8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--dm:#4fc3f7; --dp:#ffb74d; --acc:#7fd18a; --gndvia:#7a9cc4;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--plane:#17372a; --i2c:#ce93d8;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>*{box-sizing:border-box}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body{margin:0;background:var(--bg);color:#cfd6dd;font-family:"SF Mono",Consolas,monospace;display:flex;flex-direction:column;align-items:center;padding:24px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>h1{font-size:15px;letter-spacing:.12em;color:var(--acc);margin:0 0 4px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>h2.view{font-size:12px;letter-spacing:.15em;color:#93a0ab;margin:22px 0 8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sub{font-size:11px;color:#7c8792;margin-bottom:18px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.toolbar{display:flex;gap:14px;background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px 16px;margin-bottom:16px;font-size:12px;flex-wrap:wrap;justify-content:center}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.toolbar label{cursor:pointer;display:flex;align-items:center;gap:6px;user-select:none}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.toolbar input{accent-color:var(--acc)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.boardwrap{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:28px 34px;box-shadow:0 8px 30px rgba(0,0,0,.5)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>svg{display:block}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.legend{display:flex;gap:16px;margin-top:16px;font-size:11px;color:#93a0ab;flex-wrap:wrap;justify-content:center;max-width:860px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.chip{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.layer{transition:opacity .25s}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.hidden{opacity:0;pointer-events:none}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>g.comp:hover .body{stroke:#fff;stroke-width:1.4}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tables{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap;justify-content:center}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>table{border-collapse:collapse;font-size:11px;color:#aab6c0}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>th{color:#7fd18a;text-align:left;font-weight:bold;padding:3px 12px 3px 0;border-bottom:1px solid #2c333b}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>td{padding:3px 12px 3px 0;border-bottom:1px solid #22282e}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>caption{caption-side:top;text-align:left;font-size:11px;color:#e8e8e8;font-weight:bold;padding-bottom:4px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.note{font-size:10.5px;color:#7c8792;margin-top:14px;max-width:800px;text-align:center;line-height:1.6}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h1&gt;HACKBERRY FIDO &amp;mdash; REV B &amp;middot; QUANTUM-SECURE (ML-DSA-44 + ED25519 HYBRID)&lt;/h1&gt;</p>
+<p class="p1">&lt;div class="sub"&gt;44.0 &amp;times; 16.0 mm &amp;middot; U2 &amp;#8594; W25Q256 32 MB &amp;middot; U4 ATECC608B added (I&amp;sup2;C) &amp;middot; firmware is the real PQ story &amp;mdash; copper barely moved&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;svg width="0" height="0" style="position:absolute"&gt;</p>
+<p class="p1">&lt;defs&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect width="8" height="8" fill="#0d1710"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;line x1="0" y1="0" x2="0" y2="8" stroke="#16281b" stroke-width="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/pattern&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;linearGradient id="padshine" x1="0" y1="0" x2="0" y2="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;stop offset="0" stop-color="#f6e3a8"/&gt;&lt;stop offset="1" stop-color="#caa04f"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/linearGradient&gt;</p>
+<p class="p1">&lt;/defs&gt;</p>
+<p class="p1">&lt;/svg&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ══════════════════════ TOP VIEW ══════════════════════ --&gt;</p>
+<p class="p1">&lt;h2 class="view"&gt;TOP VIEW (component side)&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="toolbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label&gt;&lt;input type="checkbox" id="lyr-copper" checked&gt; Copper&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label&gt;&lt;input type="checkbox" id="lyr-comps"<span class="Apple-converted-space">  </span>checked&gt; Components&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label&gt;&lt;input type="checkbox" id="lyr-silk" <span class="Apple-converted-space">  </span>checked&gt; Labels&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label&gt;&lt;input type="checkbox" id="lyr-vias" <span class="Apple-converted-space">  </span>checked&gt; Vias&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;label&gt;&lt;input type="checkbox" id="lyr-keep" <span class="Apple-converted-space">  </span>checked&gt; Keep-outs&lt;/label&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="boardwrap"&gt;</p>
+<p class="p1">&lt;svg width="750" height="330" viewBox="-30 -30 500 230" xmlns="http://www.w3.org/2000/svg"&gt;</p>
+<p class="p1">&lt;g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="0" y="0" width="440" height="160" rx="5" fill="url(#hatch)" stroke="#3a4550" stroke-width="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="-26" y="30" width="26" height="100" fill="#0a0d10" stroke="#3a4550" stroke-width="1" stroke-dasharray="4 3"/&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;g id="copper" class="layer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- J1 pads --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="6" y="52" width="40" height="8" rx="2"/&gt;&lt;rect x="6" y="68" width="40" height="8" rx="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="6" y="84" width="40" height="8" rx="2"/&gt;&lt;rect x="6" y="100" width="40" height="8" rx="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="52" cy="22" r="7"/&gt;&lt;circle cx="52" cy="138" r="7"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- USB pair --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;line x1="46" y1="72" x2="167" y2="72" stroke="var(--dm)" stroke-width="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;line x1="46" y1="88" x2="167" y2="88" stroke="var(--dp)" stroke-width="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="46,56 96,56 100,52 100,40" fill="none" stroke="var(--copper)" stroke-width="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;line x1="46" y1="104" x2="46" y2="124" stroke="var(--copper)" stroke-width="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;line x1="46" y1="104" x2="46" y2="124" stroke="var(--gndvia)" stroke-width="7" opacity=".35"/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- QSPI (unchanged from r3) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="233,56 246,56 246,98.5 261,98.5" fill="none" stroke="var(--copper)" stroke-width="2.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="233,68 242,68 242,102 258,102 258,111.5 261,111.5" fill="none" stroke="var(--copper)" stroke-width="2.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="196,109 196,149 305,149 305,124.5 299,124.5" fill="none" stroke="var(--copper)" stroke-width="2.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="210,109 210,145 290,145 290,141" fill="none" stroke="var(--copper)" stroke-width="2.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="292,95 292,90 288,90" fill="none" stroke="var(--copper)" stroke-width="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="261,137.5 254,137.5" fill="none" stroke="var(--copper)" stroke-width="2"/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ══ NEW: I²C bus U1 → U4 (purple), exits U1 top edge ══ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="218,44 218,17 246,17" <span class="Apple-converted-space">  </span>fill="none" stroke="var(--i2c)" stroke-width="2.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="228,44 228,27 246,27" <span class="Apple-converted-space">  </span>fill="none" stroke="var(--i2c)" stroke-width="2.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- pull-ups R2/R3 to 3V3 mini-rail --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;line x1="200" y1="4" x2="240" y2="4" stroke="var(--copper)" stroke-width="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;line x1="218" y1="8" x2="218" y2="4" stroke="var(--copper)" stroke-width="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;line x1="228" y1="8" x2="228" y2="4" stroke="var(--copper)" stroke-width="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="218" cy="8" r="4" fill="none" stroke="var(--copper)" stroke-width="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="228" cy="8" r="4" fill="none" stroke="var(--copper)" stroke-width="1.5"/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- sense chain --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="167,110 160,110 160,155 286,155" fill="none" stroke="var(--copper)" stroke-width="4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="304,155 313,155 313,90 330,90" <span class="Apple-converted-space">  </span>fill="none" stroke="var(--copper)" stroke-width="4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="167,118 160,118" fill="none" stroke="var(--copper)" stroke-width="4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="313,96 304,96" <span class="Apple-converted-space">  </span>fill="none" stroke="var(--copper)" stroke-width="3"/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- guard ring + electrode --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;path d="M 320 8 H 436 V 152 H 320" fill="none" stroke="var(--copper)" stroke-width="6" opacity=".85"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;line x1="320" y1="8" x2="320" y2="64" stroke="var(--copper)" stroke-width="6" opacity=".85"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;line x1="320" y1="96" x2="320" y2="152" stroke="var(--copper)" stroke-width="6" opacity=".85"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="330" y="20" width="95" height="120" rx="8" fill="url(#padshine)" stroke="#a67c2e" stroke-width="1"/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- RP2040 pads (incl. new I2C top-edge exits) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="167" y="70" width="7" height="4"/&gt;&lt;rect x="167" y="86" width="7" height="4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="167" y="98" width="7" height="4"/&gt;&lt;rect x="167" y="108" width="7" height="4"/&gt;&lt;rect x="167" y="116" width="7" height="4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="226" y="54" width="7" height="4"/&gt;&lt;rect x="226" y="66" width="7" height="4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="192" y="107" width="8" height="4"/&gt;&lt;rect x="206" y="107" width="8" height="4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="214" y="42" width="8" height="4"/&gt;&lt;rect x="224" y="42" width="8" height="4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="176" y="51" width="48" height="58" fill="rgba(201,154,69,.18)"/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- U2 W25Q256: identical SOIC-8 footprint, wider part --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".7"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="261" y="95" width="14" height="7" rx="1.5"/&gt;&lt;rect x="261" y="108" width="14" height="7" rx="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="261" y="121" width="14" height="7" rx="1.5"/&gt;&lt;rect x="261" y="134" width="14" height="7" rx="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="285" y="134" width="14" height="7" rx="1.5"/&gt;&lt;rect x="285" y="121" width="14" height="7" rx="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="285" y="108" width="14" height="7" rx="1.5"/&gt;&lt;rect x="285" y="95" width="14" height="7" rx="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- crystal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".7"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="176" y="30" width="8" height="12" rx="1.5"/&gt;&lt;rect x="202" y="30" width="8" height="12" rx="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- LDO + decoupling --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="88" y="20" width="8" height="6"/&gt;&lt;rect x="98" y="20" width="8" height="6"/&gt;&lt;rect x="88" y="34" width="8" height="6"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="112" y="27" width="8" height="6"/&gt;&lt;rect x="122" y="27" width="8" height="6"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- C8 + NEW C9 (parallel pair at U2 VCC) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="278" y="87" width="8" height="6"/&gt;&lt;rect x="286" y="87" width="8" height="6"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="278" y="79" width="8" height="6"/&gt;&lt;rect x="286" y="79" width="8" height="6"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- WS2812 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".7"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="82" y="122" width="12" height="18" rx="2"/&gt;&lt;rect x="99" y="122" width="12" height="18" rx="2"/&gt;&lt;rect x="116" y="122" width="12" height="18" rx="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- sense discretes --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="286" y="152" width="8" height="6"/&gt;&lt;rect x="296" y="152" width="8" height="6"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="296" y="93" width="8" height="6"/&gt;&lt;rect x="304" y="93" width="8" height="6"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ══ U4 ATECC608B: SOIC-8, top-right ══ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".7"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="246" y="14" width="12" height="6" rx="1.5"/&gt;&lt;rect x="246" y="24" width="12" height="6" rx="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="246" y="34" width="12" height="6" rx="1.5"/&gt;&lt;rect x="246" y="44" width="12" height="6" rx="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="274" y="14" width="12" height="6" rx="1.5"/&gt;&lt;rect x="274" y="24" width="12" height="6" rx="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="274" y="34" width="12" height="6" rx="1.5"/&gt;&lt;rect x="274" y="44" width="12" height="6" rx="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- U4 VCC stub from rail, GND stub down --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="280,14 280,10 240,10 240,4" fill="none" stroke="var(--copper)" stroke-width="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;polyline points="280,50 280,58 254,58" fill="none" stroke="var(--copper)" stroke-width="2"/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- test points --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="url(#padshine)" stroke="#a67c2e" stroke-width=".8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="62" cy="152" r="5"/&gt;&lt;circle cx="122" cy="152" r="5"/&gt;&lt;circle cx="162" cy="152" r="5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="204" cy="152" r="5"/&gt;&lt;circle cx="272" cy="152" r="5"/&gt;&lt;circle cx="300" cy="56" r="5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;g id="keep" class="layer" fill="none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="300" y="84" width="46" height="74" stroke="#d16060" stroke-width="1.2" stroke-dasharray="5 3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="156" y="144" width="152" height="15" stroke="#d16060" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="322" y="4" width="120" height="152" stroke="#d16060" stroke-width="1" stroke-dasharray="3 4" opacity=".55"/&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;g id="vias" class="layer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="var(--copper)" stroke="#7a5a22" stroke-width=".6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="66" cy="28" r="3.2"/&gt;&lt;circle cx="144" cy="28" r="3.2"/&gt;&lt;circle cx="236" cy="26" r="3.2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="300" cy="26" r="3.2"/&gt;&lt;circle cx="66" cy="132" r="3.2"/&gt;&lt;circle cx="120" cy="155" r="3.2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="430" cy="14" r="3.2"/&gt;&lt;circle cx="430" cy="146" r="3.2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="#0a0d10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="66" cy="28" r="1.4"/&gt;&lt;circle cx="144" cy="28" r="1.4"/&gt;&lt;circle cx="236" cy="26" r="1.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="300" cy="26" r="1.4"/&gt;&lt;circle cx="66" cy="132" r="1.4"/&gt;&lt;circle cx="120" cy="155" r="1.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="430" cy="14" r="1.4"/&gt;&lt;circle cx="430" cy="146" r="1.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="none" stroke="var(--gndvia)" stroke-width="1.2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="46" cy="124" r="3.8"/&gt;&lt;circle cx="252" cy="137.5" r="3.4"/&gt;&lt;circle cx="300" cy="106" r="3.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="360" cy="152" r="3.4"/&gt;&lt;circle cx="400" cy="152" r="3.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="360" cy="8" r="3.4"/&gt;&lt;circle cx="400" cy="8" r="3.4"/&gt;&lt;circle cx="252" cy="58" r="3.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g fill="var(--gndvia)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="46" cy="124" r="1.6"/&gt;&lt;circle cx="252" cy="137.5" r="1.5"/&gt;&lt;circle cx="300" cy="106" r="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="360" cy="152" r="1.5"/&gt;&lt;circle cx="400" cy="152" r="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="360" cy="8" r="1.5"/&gt;&lt;circle cx="400" cy="8" r="1.5"/&gt;&lt;circle cx="252" cy="58" r="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;g id="comps" class="layer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g class="comp"&gt;&lt;title&gt;U1 — RP2040. Runs PQClean ML-DSA-44 (+ Ed25519 hybrid) from pico-fido fork. New: I2C top-edge exits.&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect class="body" x="176" y="51" width="48" height="58" rx="4" fill="#20262c" stroke="#59636d" stroke-width="1"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="181" cy="56" r="2.2" fill="#11151a"/&gt;&lt;text x="186" y="83" font-size="7" fill="#9fb0bd"&gt;RP2040&lt;/text&gt;&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g class="comp"&gt;&lt;title&gt;U2 — W25Q256JV (UPGRADED 32 MB). Holds ~5 kB/credential ML-DSA records: 2,560 B secret + 1,312 B pub + hybrid Ed25519 + slack. Footprint unchanged from W25Q128.&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect class="body" x="272" y="92" width="20" height="52" rx="2" fill="#16191d" stroke="#59636d" stroke-width="1"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="276" cy="96" r="1.6" fill="#000"/&gt;&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g class="comp"&gt;&lt;title&gt;U4 — NEW: ATECC608B I2C secure element. On-die NRBG mixes into RP2040's software TRNG for ML-DSA keygen entropy; stores attestation/seed material. I2C addr 0xC0.&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect class="body" x="258" y="14" width="16" height="36" rx="2" fill="#1d232b" stroke="#59636d" stroke-width="1"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;circle cx="262" cy="18" r="1.6" fill="#000"/&gt;&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g class="comp"&gt;&lt;title&gt;U3 — AP2112K-3.3&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect class="body" x="88" y="22" width="18" height="16" fill="#1a1e23" stroke="#59636d" stroke-width="1"/&gt;&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g class="comp"&gt;&lt;title&gt;D1 — WS2812B&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect class="body" x="84" y="124" width="40" height="14" rx="4" fill="#f4f4f4" stroke="#8a8f94" stroke-width="1"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect x="98" y="127" width="12" height="8" fill="#b9c7a8"/&gt;&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g class="comp"&gt;&lt;title&gt;Y1 — 12 MHz&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect class="body" x="190" y="28" width="16" height="12" rx="3" fill="#8d939a" stroke="#5f646a" stroke-width="1"/&gt;&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g class="comp"&gt;&lt;title&gt;R_t&lt;/title&gt;&lt;rect class="body" x="292" y="153" width="6" height="4" fill="#2c2c2c" stroke="#666" stroke-width=".7"/&gt;&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g class="comp"&gt;&lt;title&gt;C_ext&lt;/title&gt;&lt;rect class="body" x="298" y="95" width="6" height="4" fill="#8a6d3b" stroke="#666" stroke-width=".7"/&gt;&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g class="comp"&gt;&lt;title&gt;J1 — USB-A&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;rect class="body" x="0" y="44" width="14" height="76" fill="#9aa2a9" stroke="#5f646a" stroke-width="1"/&gt;&lt;/g&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;g id="silk" class="layer" fill="var(--silk)" font-weight="bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g font-size="8" fill="#ffd88a"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="50" y="59"&gt;1 VBUS&lt;/text&gt;&lt;text x="52" y="75" fill="#4fc3f7"&gt;2 D&amp;#8722;&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="52" y="91" fill="#ffb74d"&gt;3 D+&lt;/text&gt;&lt;text x="50" y="107"&gt;4 GND&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g font-size="6.5" fill="#9fb0bd"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="236" y="54"&gt;SS&lt;/text&gt;&lt;text x="236" y="66"&gt;DO&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="176" y="120"&gt;CLK&lt;/text&gt;&lt;text x="203" y="120"&gt;DI&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="139" y="75" fill="#4fc3f7"&gt;D&amp;#8722; p47&lt;/text&gt;&lt;text x="139" y="91" fill="#ffb74d"&gt;D+ p46&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="141" y="103"&gt;GP25&lt;/text&gt;&lt;text x="136" y="113"&gt;GP26&lt;/text&gt;&lt;text x="136" y="121"&gt;GP27&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- I2C labels --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g font-size="6.5" fill="#ce93d8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="231" y="15"&gt;SDA GP17&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="231" y="38"&gt;SCL GP16&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="207" y="12" fill="#9fb0bd"&gt;R2&lt;/text&gt;&lt;text x="220" y="12" fill="#9fb0bd"&gt;R3&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;g font-size="6.5" fill="#9fb0bd"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="252" y="101"&gt;1&lt;/text&gt;&lt;text x="252" y="114"&gt;2&lt;/text&gt;&lt;text x="252" y="127"&gt;3&lt;/text&gt;&lt;text x="252" y="140"&gt;4&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;text x="302" y="140"&gt;5&lt;/text&gt;&lt;text x="302" y="127"&gt;6&lt;/text&gt;&lt;text x="302" y="114"&gt;7&lt;/text&gt;&lt;text x="302" y="101"&gt;8&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/g&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;text x="182" y="120" font-size="10"&gt;U1&lt;/text&gt;&lt;text x="276" y="88" font-size="9"&gt;U2&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;text x="76" y="19" font-size="10"&gt;U3&lt;/text&gt;&lt;text x="84" y="150" font-size="9"&gt;D1&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;text x="192" y="24" font-size="10"&gt;Y1&lt;/text&gt;&lt;text x="284" y="147" font-size="8"&gt;R1&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;text x="290" y="90" font-size="8"&gt;C8/C9&lt;/text&gt;&lt;text x="16" y="44" font-size="10"&gt;J1&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;text x="258" y="12" font-size="9" fill="#ce93d8"&gt;U4&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;text x="336" y="94" font-size="13" letter-spacing="4" fill="#3a2c08"&gt;TOUCH&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;text x="150" y="-8" font-size="13" letter-spacing="2" fill="#9fb0bd"&gt;TOP SIDE &amp;#183; SIGNALS &amp;#183; REV B (PQ)&lt;/text&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p1">&lt;/svg&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ══════════════════════ BOTTOM VIEW ══════════════════════ --&gt;</p>
+<p class="p1">&lt;h2 class="view"&gt;BOTTOM VIEW (solder side &amp;mdash; mirrored, USB-A on the RIGHT)&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="boardwrap"&gt;</p>
+<p class="p1">&lt;svg width="750" height="330" viewBox="-30 -30 500 230" xmlns="http://www.w3.org/2000/svg"&gt;</p>
+<p class="p1">&lt;rect x="0" y="0" width="440" height="160" rx="5" fill="var(--plane)" stroke="#3a4550" stroke-width="1.5"/&gt;</p>
+<p class="p1">&lt;text x="220" y="72" font-size="20" letter-spacing="6" fill="#1f4a38" text-anchor="middle" font-weight="bold"&gt;CONTINUOUS GND PLANE&lt;/text&gt;</p>
+<p class="p1">&lt;text x="220" y="92" font-size="9" letter-spacing="3" fill="#1f4a38" text-anchor="middle"&gt;return path for USB &amp;#183; flood for everything else &amp;#183; unchanged in Rev B&lt;/text&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;g fill="none" stroke="#6b7680" stroke-width="1" stroke-dasharray="4 3" opacity=".8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="216" y="51" width="48" height="58" rx="4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="148" y="92" width="20" height="52" rx="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="166" y="14" width="16" height="32" rx="2"/&gt; <span class="Apple-converted-space">  </span>&lt;!-- U4 ghost --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="334" y="22" width="18" height="16"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="316" y="124" width="40" height="14" rx="4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="234" y="28" width="16" height="12" rx="3"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;rect x="426" y="44" width="14" height="76"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="388" cy="22" r="7"/&gt;&lt;circle cx="388" cy="138" r="7"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;text x="174" y="60" font-size="7" fill="#6b7680" stroke="none"&gt;U4&lt;/text&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;rect x="15" y="20" width="95" height="120" rx="8" fill="none" stroke="#d16060" stroke-width="1.2" stroke-dasharray="5 3"/&gt;</p>
+<p class="p1">&lt;text x="62" y="145" font-size="8" fill="#d16060" text-anchor="middle"&gt;electrode zone: plane REMOVED underneath&lt;/text&gt;</p>
+<p class="p1">&lt;rect x="125" y="149" width="160" height="11" fill="none" stroke="#d16060" stroke-width="1" stroke-dasharray="3 4" opacity=".8"/&gt;</p>
+<p class="p1">&lt;text x="205" y="170" font-size="8" fill="#d16060" text-anchor="middle"&gt;sense lane void&lt;/text&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;g fill="none" stroke="var(--gndvia)" stroke-width="1.2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="394" cy="124" r="3.8"/&gt;&lt;circle cx="188" cy="137.5" r="3.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="140" cy="106" r="3.4"/&gt;&lt;circle cx="80" cy="152" r="3.4"/&gt;&lt;circle cx="40" cy="152" r="3.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="80" cy="8" r="3.4"/&gt;&lt;circle cx="40" cy="8" r="3.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="352" cy="30" r="3.4"/&gt;&lt;circle cx="376" cy="130" r="3.4"/&gt;&lt;circle cx="188" cy="58" r="3.4"/&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p1">&lt;g fill="var(--gndvia)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="394" cy="124" r="1.6"/&gt;&lt;circle cx="188" cy="137.5" r="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="140" cy="106" r="1.5"/&gt;&lt;circle cx="80" cy="152" r="1.5"/&gt;&lt;circle cx="40" cy="152" r="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="80" cy="8" r="1.5"/&gt;&lt;circle cx="40" cy="8" r="1.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="352" cy="30" r="1.5"/&gt;&lt;circle cx="376" cy="130" r="1.5"/&gt;&lt;circle cx="188" cy="58" r="1.5"/&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;g fill="#0e231a" stroke="#7a5a22" stroke-width=".5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="10" cy="14" r="3.2"/&gt;&lt;circle cx="90" cy="14" r="3.2"/&gt;&lt;circle cx="140" cy="26" r="3.2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="204" cy="26" r="3.2"/&gt;&lt;circle cx="296" cy="28" r="3.2"/&gt;&lt;circle cx="374" cy="28" r="3.2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="430" cy="14" r="3.2"/&gt;&lt;circle cx="10" cy="146" r="3.2"/&gt;&lt;circle cx="374" cy="132" r="3.2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="320" cy="155" r="3.2"/&gt;&lt;circle cx="430" cy="146" r="3.2"/&gt;&lt;circle cx="62" cy="66" r="3.2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="228" cy="66" r="3.2"/&gt;&lt;circle cx="228" cy="110" r="3.2"/&gt;&lt;circle cx="62" cy="110" r="3.2"/&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p1">&lt;g fill="#000"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="10" cy="14" r="1.4"/&gt;&lt;circle cx="90" cy="14" r="1.4"/&gt;&lt;circle cx="140" cy="26" r="1.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="204" cy="26" r="1.4"/&gt;&lt;circle cx="296" cy="28" r="1.4"/&gt;&lt;circle cx="374" cy="28" r="1.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="430" cy="14" r="1.4"/&gt;&lt;circle cx="10" cy="146" r="1.4"/&gt;&lt;circle cx="374" cy="132" r="1.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="320" cy="155" r="1.4"/&gt;&lt;circle cx="430" cy="146" r="1.4"/&gt;&lt;circle cx="62" cy="66" r="1.4"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;circle cx="228" cy="66" r="1.4"/&gt;&lt;circle cx="228" cy="110" r="1.4"/&gt;&lt;circle cx="62" cy="110" r="1.4"/&gt;</p>
+<p class="p1">&lt;/g&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;text x="150" y="-8" font-size="13" letter-spacing="2" fill="#9fb0bd"&gt;BOTTOM SIDE &amp;#183; SOLID PLANE + VOIDS&lt;/text&gt;</p>
+<p class="p1">&lt;/svg&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="legend"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;&lt;span class="chip" style="background:var(--i2c)"&gt;&lt;/span&gt;I&amp;sup2;C (U1 &amp;harr; U4)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;&lt;span class="chip" style="background:var(--plane)"&gt;&lt;/span&gt;BOTTOM GND plane&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;&lt;span class="chip" style="background:var(--dm)"&gt;&lt;/span&gt;USB D&amp;#8722;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;&lt;span class="chip" style="background:var(--dp)"&gt;&lt;/span&gt;USB D+&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;&lt;span class="chip" style="background:var(--gndvia)"&gt;&lt;/span&gt;GND via&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;&lt;span class="chip" style="background:#d16060"&gt;&lt;/span&gt;Pour void&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;span&gt;&lt;span class="chip" style="background:var(--gold)"&gt;&lt;/span&gt;ENIG pad&lt;/span&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="tables"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;caption&gt;U2 W25Q256JV (32 MB &amp;mdash; PQ credential store)&lt;/caption&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;th&gt;Pin&lt;/th&gt;&lt;th&gt;Function&lt;/th&gt;&lt;th&gt;Connected to&lt;/th&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;/CS&lt;/td&gt;&lt;td&gt;RP2040 QSPI_SS&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;DO / IO1&lt;/td&gt;&lt;td&gt;RP2040 QSPI_SD1&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;/WP / IO2&lt;/td&gt;&lt;td&gt;tied to 3V3 locally&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;plane via (blue)&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;DI / IO0&lt;/td&gt;&lt;td&gt;RP2040 QSPI_SD0&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;CLK&lt;/td&gt;&lt;td&gt;RP2040 QSPI_SCLK&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;/HOLD / IO3&lt;/td&gt;&lt;td&gt;tied to 3V3 locally&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;VCC&lt;/td&gt;&lt;td&gt;3V3 + C8 100 nF &amp;#8741; C9 10 &amp;micro;F (both)&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;caption&gt;U4 ATECC608B &amp;mdash; NEW (verify numbering vs datasheet before fab)&lt;/caption&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;th&gt;Pin&lt;/th&gt;&lt;th&gt;Function&lt;/th&gt;&lt;th&gt;Connected to&lt;/th&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;plane via (252,58)&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;2&amp;ndash;4&lt;/td&gt;&lt;td&gt;NC&lt;/td&gt;&lt;td&gt;&amp;mdash;&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;SDA&lt;/td&gt;&lt;td&gt;RP2040 GP17 + R2 4.7 k&amp;Omega; pull-up&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;SCL&lt;/td&gt;&lt;td&gt;RP2040 GP16 + R3 4.7 k&amp;Omega; pull-up&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;NC&lt;/td&gt;&lt;td&gt;&amp;mdash;&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;8&lt;/td&gt;&lt;td&gt;VCC&lt;/td&gt;&lt;td&gt;3V3 rail&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;caption&gt;PQ firmware map (why the parts changed)&lt;/caption&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;th&gt;Function&lt;/th&gt;&lt;th&gt;Implementation&lt;/th&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;Signatures&lt;/td&gt;&lt;td&gt;ML-DSA-44 (primary) + Ed25519 (hybrid), COSE IDs negotiated per RP&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;Credential record&lt;/td&gt;&lt;td&gt;~5 kB incl. 2,560 B ML-DSA secret &amp;#8741; 1,312 B pub &amp;#8741; hybrid pair&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;Entropy&lt;/td&gt;&lt;td&gt;RP2040 rosc-jitter TRNG mixed with U4 on-die NRBG&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;Storage&lt;/td&gt;&lt;td&gt;32 MB QSPI flash, 512 B pages, sector wear-leveling&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;tr&gt;&lt;td&gt;Symmetric (PIN/UV, hashes)&lt;/td&gt;&lt;td&gt;unchanged &amp;mdash; HMAC-SHA-256 is already quantum-resistant&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/table&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="note"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Rev B deltas: &lt;b&gt;U4 ATECC608B&lt;/b&gt; added top-right (SOIC-8), fed by a short two-line I&amp;sup2;C bus</p>
+<p class="p1"><span class="Apple-converted-space">  </span>exiting the RP2040's top edge &amp;mdash; SDA/SCL (purple) with R2/R3 4.7&amp;nbsp;k&amp;Omega; pull-ups to a</p>
+<p class="p1"><span class="Apple-converted-space">  </span>local 3V3 spur, GND via at (252,58). Its new top-edge pads (GP16/GP17) coexist with the crystal</p>
+<p class="p1"><span class="Apple-converted-space">  </span>since the bus routes around, not over, it. &lt;b&gt;U2 becomes W25Q256JV&lt;/b&gt; &amp;mdash; electrically and</p>
+<p class="p1"><span class="Apple-converted-space">  </span>physically pin-compatible with the W25Q128, so the layout is untouched; a second bulk cap C9</p>
+<p class="p1"><span class="Apple-converted-space">  </span>(10&amp;nbsp;&amp;micro;F) joins C8 at the VCC pin to feed 32&amp;nbsp;Mb quad reads during long ML-DSA</p>
+<p class="p1"><span class="Apple-converted-space">  </span>assertion streams. Everything else &amp;mdash; USB pair, QSPI staircase/sweeps, sense chain, guard</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ring, bottom plane &amp;mdash; carries over verbatim from r3.</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const ids=["copper","comps","silk","vias","keep"];</p>
+<p class="p1">ids.forEach(id=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("lyr-"+id).addEventListener("change",e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById(id).classList.toggle("hidden",!e.target.checked);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
