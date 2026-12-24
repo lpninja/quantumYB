@@ -59,3 +59,9 @@ findings win.
   (Hard Rule 13; `.gitignore` covers provisioning paths).
 - Published on GitHub; commits happen only on explicit request, working
   states committed before destructive edits (Hard Rule 12).
+
+## License
+
+Released under the [MIT License](LICENSE). The datasheet PDFs in
+`hardware/datasheets/` are not covered by it: they remain the property of
+their manufacturers and are included for reference only.
